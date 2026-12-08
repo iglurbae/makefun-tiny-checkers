@@ -14,20 +14,16 @@ competition "The strongest checkers engine in 4 KB of Python".
 `MAKEFUN_ENV_URL` (`POST /game`, `POST /move`) and exits when the trial
 is done.
 
-How it plays (v3):
+How it plays:
 
-- Negamax alpha-beta search with PVS and iterative deepening to a
-  fixed node budget per move, scaled only by piece count
-  (deterministic: no clock, no randomness).
-- Transposition table with mate-score adjustment, TT-move / capture /
-  crowning / killer / history move ordering, late-move reductions,
-  futility pruning, guarded null-move pruning, capture extensions,
-  and capture quiescence that never stands pat when a capture is
-  forced.
-- Evaluation: material (man 100, king 150), piece-square terms for
-  men (advancement, centre, back-rank guard, runaway men) and kings
-  (centralisation), mobility, and material weighted more as pieces
-  come off.
+- Negamax alpha-beta search with iterative deepening to a fixed node
+  budget per move (deterministic: no clock, no randomness).
+- Transposition table, TT-move/capture/crowning/killer/history move
+  ordering, capture quiescence (forced captures are searched out), and
+  forced moves do not consume depth.
+- Evaluation: material (man 100, king 300), piece-square terms for men
+  (advancement, centre, back-rank guard) and kings (centralisation),
+  mobility, and material weighted more as pieces come off.
 - The 40-plies-without-capture draw is scored inside the search.
 
 MIT licensed (see LICENSE).
